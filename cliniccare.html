@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClinicCare - Đặt lịch khám &amp; Tra cứu (BT39) - 241A010864</title>
+<style>
+:root{
+  --bg:#f4f8f7; --card:#ffffff; --ink:#16302f; --muted:#5b7270; --line:#d5e2e0;
+  --brand:#0f5c5a; --brand-2:#0b4443; --ok:#1d7a4d; --warn:#b36b00; --bad:#b3261e;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:var(--brand);color:#fff;padding:18px 20px}
+header .in{max-width:1080px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font-size:1.4rem}
+header p{margin:0;font-size:.9rem;opacity:.85}
+header a{color:#fff;font-size:.9rem}
+main{max-width:1080px;margin:20px auto;padding:0 16px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px}
+@media(max-width:800px){main{grid-template-columns:1fr}}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+h2{margin:0 0 14px;font-size:1.15rem}
+label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 4px}
+input,select,textarea,button{font:inherit}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #8cc9c6;outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.err{color:var(--bad);font-size:.82rem;min-height:1.1em;margin-top:2px}
+.btn{background:var(--brand);color:#fff;border:0;border-radius:6px;padding:10px 16px;cursor:pointer;font-weight:600}
+.btn:hover{background:var(--brand-2)}
+.btn.ghost{background:transparent;color:var(--brand);border:1px solid var(--brand)}
+.btn.danger{background:transparent;color:var(--bad);border:1px solid var(--bad);padding:5px 10px;font-size:.82rem}
+.actions{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+.msg{margin-top:12px;padding:10px 12px;border-radius:6px;font-size:.92rem;display:none}
+.msg.ok{display:block;background:#e4f4ec;color:var(--ok)}
+.msg.bad{display:block;background:#fbe9e7;color:var(--bad)}
+.search{display:flex;gap:8px;margin-bottom:12px}
+.search input{flex:1}
+.item{border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:10px}
+.item .top{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.code{font-weight:700;color:var(--brand)}
+.tag{font-size:.78rem;padding:2px 8px;border-radius:99px;background:#e4f4ec;color:var(--ok)}
+.tag.cancel{background:#fbe9e7;color:var(--bad)}
+.meta{color:var(--muted);font-size:.9rem;margin:4px 0 8px}
+.empty{color:var(--muted);text-align:center;padding:24px 0}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:16px}
+</style>
+</head>
+<body>
+<header>
+  <div class="in">
+    <div>
+      <h1>ClinicCare</h1>
+      <p>Hệ thống quản lý đặt lịch khám bệnh &amp; tra cứu</p>
+    </div>
+    <a href="index.html">← Về trang chủ bài tập</a>
+  </div>
+</header>
+
+<main>
+  <section aria-labelledby="h-book">
+    <h2 id="h-book">Đặt lịch khám</h2>
+    <form id="bookForm" novalidate>
+      <label for="name">Họ và tên</label>
+      <input id="name" type="text" autocomplete="name" placeholder="Nguyễn Văn A">
+      <div class="err" id="e-name"></div>
+
+      <label for="phone">Số điện thoại</label>
+      <input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="0901234567">
+      <div class="err" id="e-phone"></div>
+
+      <div class="row">
+        <div>
+          <label for="spec">Chuyên khoa</label>
+          <select id="spec"></select>
+        </div>
+        <div>
+          <label for="doctor">Bác sĩ</label>
+          <select id="doctor"></select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="date">Ngày khám</label>
+          <input id="date" type="date">
+          <div class="err" id="e-date"></div>
+        </div>
+        <div>
+          <label for="time">Giờ khám</label>
+          <select id="time"></select>
+        </div>
+      </div>
+
+      <label for="note">Triệu chứng / ghi chú (không bắt buộc)</label>
+      <textarea id="note" rows="3"></textarea>
+
+      <div class="actions">
+        <button class="btn" type="submit">Đặt lịch</button>
+        <button class="btn ghost" type="reset" id="resetBtn">Nhập lại</button>
+      </div>
+      <div id="bookMsg" class="msg" role="status"></div>
+    </form>
+  </section>
+
+  <section aria-labelledby="h-list">
+    <h2 id="h-list">Tra cứu lịch khám</h2>
+    <div class="search">
+      <input id="q" type="search" placeholder="Nhập mã lịch, tên hoặc số điện thoại">
+      <button class="btn ghost" id="clearQ" type="button">Xóa lọc</button>
+    </div>
+    <div id="list"></div>
+  </section>
+</main>
+
+<footer>Nguyễn Thành Đạt - MSSV 241A010864 - Đại học Văn Hiến - BT39</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var KEY = "cliniccare_appointments_v1";
+
+  var DOCTORS = {
+    "Nội tổng quát": ["BS. Trần Minh Khoa", "BS. Lê Thu Hà"],
+    "Nhi khoa": ["BS. Phạm Quốc Bảo", "BS. Võ Ngọc Lan"],
+    "Tim mạch": ["BS. Nguyễn Hữu Phúc"],
+    "Da liễu": ["BS. Đặng Mỹ Linh", "BS. Hoàng Gia Huy"],
+    "Răng hàm mặt": ["BS. Bùi Thanh Tùng"]
+  };
+  var SLOTS = ["08:00","08:30","09:00","09:30","10:00","10:30","11:00",
+               "13:30","14:00","14:30","15:00","15:30","16:00","16:30"];
+
+  function $(id) { return document.getElementById(id); }
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      var data = raw ? JSON.parse(raw) : [];
+      return Array.isArray(data) ? data : [];
+    } catch (e) { return []; }
+  }
+  function save(list) {
+    try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {}
+  }
+
+  var appointments = load();
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  }
+  function fmtDate(s) {
+    var p = s.split("-");
+    return p[2] + "/" + p[1] + "/" + p[0];
+  }
+  function newCode() {
+    var max = 0;
+    appointments.forEach(function (a) {
+      var n = parseInt(a.code.replace("CC", ""), 10);
+      if (n > max) max = n;
+    });
+    return "CC" + String(max + 1).padStart(4, "0");
+  }
+
+  /* ---------- Form setup ---------- */
+  function fillSpecs() {
+    $("spec").innerHTML = Object.keys(DOCTORS).map(function (s) {
+      return '<option value="' + esc(s) + '">' + esc(s) + "</option>";
+    }).join("");
+    fillDoctors();
+  }
+  function fillDoctors() {
+    var docs = DOCTORS[$("spec").value] || [];
+    $("doctor").innerHTML = docs.map(function (d) {
+      return '<option value="' + esc(d) + '">' + esc(d) + "</option>";
+    }).join("");
+  }
+  function fillSlots() {
+    $("time").innerHTML = SLOTS.map(function (t) {
+      return '<option value="' + t + '">' + t + "</option>";
+    }).join("");
+  }
+
+  /* ---------- Validation ---------- */
+  function validate() {
+    var ok = true;
+    var name = $("name").value.trim();
+    var phone = $("phone").value.replace(/[\s.\-]/g, "");
+    var date = $("date").value;
+
+    $("e-name").textContent = "";
+    $("e-phone").textContent = "";
+    $("e-date").textContent = "";
+
+    if (name.length < 2) { $("e-name").textContent = "Vui lòng nhập họ tên (ít nhất 2 ký tự)."; ok = false; }
+    if (!/^0\d{9}$/.test(phone)) { $("e-phone").textContent = "Số điện thoại gồm 10 chữ số, bắt đầu bằng 0."; ok = false; }
+    if (!date) { $("e-date").textContent = "Vui lòng chọn ngày khám."; ok = false; }
+    else if (date < todayStr()) { $("e-date").textContent = "Ngày khám không được ở trong quá khứ."; ok = false; }
+
+    return ok ? { name: name, phone: phone, date: date } : null;
+  }
+
+  function showMsg(text, type) {
+    var m = $("bookMsg");
+    m.textContent = text;
+    m.className = "msg " + type;
+  }
+
+  /* ---------- Submit ---------- */
+  $("bookForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var v = validate();
+    if (!v) { showMsg("Vui lòng kiểm tra lại các trường bị lỗi.", "bad"); return; }
+
+    var doctor = $("doctor").value;
+    var time = $("time").value;
+
+    var clash = appointments.some(function (a) {
+      return a.status === "active" && a.doctor === doctor && a.date === v.date && a.time === time;
+    });
+    if (clash) {
+      showMsg(doctor + " đã có lịch lúc " + time + " ngày " + fmtDate(v.date) + ". Vui lòng chọn giờ khác.", "bad");
+      return;
+    }
+
+    var item = {
+      code: newCode(),
+      name: v.name,
+      phone: v.phone,
+      spec: $("spec").value,
+      doctor: doctor,
+      date: v.date,
+      time: time,
+      note: $("note").value.trim(),
+      status: "active"
+    };
+    appointments.push(item);
+    save(appointments);
+    showMsg("Đặt lịch thành công. Mã lịch của bạn: " + item.code, "ok");
+    $("bookForm").reset();
+    fillSpecs();
+    $("date").min = todayStr();
+    render();
+  });
+
+  $("resetBtn").addEventListener("click", function () {
+    setTimeout(function () {
+      fillSpecs();
+      $("e-name").textContent = $("e-phone").textContent = $("e-date").textContent = "";
+      $("bookMsg").className = "msg";
+    }, 0);
+  });
+  $("spec").addEventListener("change", fillDoctors);
+
+  /* ---------- Lookup / list ---------- */
+  function render() {
+    var q = $("q").value.trim().toLowerCase();
+    var qDigits = q.replace(/[\s.\-]/g, "");
+    var rows = appointments.filter(function (a) {
+      if (!q) return true;
+      return a.code.toLowerCase().indexOf(q) > -1 ||
+             a.name.toLowerCase().indexOf(q) > -1 ||
+             (qDigits && a.phone.indexOf(qDigits) > -1);
+    }).sort(function (a, b) {
+      return (a.date + a.time) < (b.date + b.time) ? -1 : 1;
+    });
+
+    var box = $("list");
+    if (!rows.length) {
+      box.innerHTML = '<div class="empty">' +
+        (appointments.length ? "Không tìm thấy lịch khám phù hợp." : "Chưa có lịch khám nào. Hãy đặt lịch ở form bên cạnh.") +
+        "</div>";
+      return;
+    }
+
+    box.innerHTML = rows.map(function (a) {
+      var cancelled = a.status === "cancelled";
+      return '<div class="item">' +
+        '<div class="top"><span class="code">' + esc(a.code) + "</span>" +
+        '<span class="tag' + (cancelled ? " cancel" : "") + '">' + (cancelled ? "Đã hủy" : "Đã đặt") + "</span></div>" +
+        '<div class="meta">' + esc(a.name) + " - " + esc(a.phone) + "</div>" +
+        "<div><strong>" + esc(fmtDate(a.date)) + " lúc " + esc(a.time) + "</strong> - " + esc(a.spec) + " - " + esc(a.doctor) + "</div>" +
+        (a.note ? '<div class="meta">Ghi chú: ' + esc(a.note) + "</div>" : "") +
+        (cancelled ? "" : '<div class="actions"><button class="btn danger" data-cancel="' + esc(a.code) + '" type="button">Hủy lịch</button></div>') +
+        "</div>";
+    }).join("");
+  }
+
+  $("list").addEventListener("click", function (ev) {
+    var code = ev.target.getAttribute("data-cancel");
+    if (!code) return;
+    if (!confirm("Bạn có chắc muốn hủy lịch " + code + "?")) return;
+    appointments.forEach(function (a) { if (a.code === code) a.status = "cancelled"; });
+    save(appointments);
+    render();
+  });
+
+  $("q").addEventListener("input", render);
+  $("clearQ").addEventListener("click", function () { $("q").value = ""; render(); });
+
+  /* ---------- Init ---------- */
+  fillSpecs();
+  fillSlots();
+  $("date").min = todayStr();
+  render();
+})();
+</script>
+</body>
+</html>
