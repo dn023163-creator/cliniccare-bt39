@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Bài tập T4 - Chuyển đổi Dark Mode</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #ffffff;
+      color: #111827;
+      padding: 40px;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    body.dark {
+      background-color: #111827;
+      color: #f9fafb;
+    }
+    button {
+      padding: 10px 18px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Chuyển đổi Dark Mode</h1>
+  <p>Nhấn nút bên dưới để bật/tắt chế độ tối.</p>
+  <button id="toggle-theme">Đổi giao diện</button>
+
+  <script>
+    const btn = document.getElementById("toggle-theme");
+    btn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+    });
+  </script>
+</body>
+</html>

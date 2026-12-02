@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Bài tập T7 - Tính tổng mảng</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 40px; }
+    #output { font-size: 18px; font-weight: bold; margin-top: 12px; color: #15803d; }
+  </style>
+</head>
+<body>
+  <h1>Tính tổng mảng</h1>
+  <p>Mảng: <code>[1, 5, 10, 2]</code></p>
+  <div id="output"></div>
+
+  <script>
+    const numbers = [1, 5, 10, 2];
+    const sum = numbers.reduce((acc, cur) => acc + cur, 0);
+    document.getElementById("output").textContent = `Tổng các phần tử trong mảng là: ${sum}`;
+  </script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Bài tập K7 - Hiệu Ứng Parallax Scrolling</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; color: #fff; }
+    .parallax-wrapper {
+      position: relative;
+      height: 180vh;
+      overflow: hidden;
+      background: #0f172a;
+    }
+    .parallax-bg {
+      position: absolute;
+      inset: -120px 0 0 0;
+      background: linear-gradient(135deg, #0369a1, #0d9488, #1e293b);
+      background-size: cover;
+      will-change: transform;
+      z-index: 0;
+    }
+    .content {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 80px 20px;
+    }
+    .box {
+      background: rgba(15, 23, 42, 0.72);
+      padding: 24px;
+      border-radius: 10px;
+      margin-bottom: 40px;
+      backdrop-filter: blur(4px);
+    }
+  </style>
+</head>
+<body>
+  <div class="parallax-wrapper">
+    <div class="parallax-bg" id="parallax-bg"></div>
+    <div class="content">
+      <div class="box">
+        <h1>Hiệu ứng Parallax Scrolling</h1>
+        <p>Cuộn trang xuống dưới để thấy lớp nền chuyển động chậm hơn nội dung phía trước.</p>
+      </div>
+      <div class="box">
+        <h2>Khối nội dung 2</h2>
+        <p>Tốc độ dịch chuyển của ảnh nền được điều chỉnh theo tỷ lệ <code>window.scrollY * 0.4</code>.</p>
+      </div>
+      <div class="box">
+        <h2>Khối nội dung 3</h2>
+        <p>Tiếp tục cuộn để kiểm tra hiệu ứng thị sai mượt mà trên trình duyệt.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const bg = document.getElementById("parallax-bg");
+    window.addEventListener("scroll", () => {
+      const offset = window.scrollY * 0.4;
+      bg.style.transform = `translateY(${offset}px)`;
+    });
+  </script>
+</body>
+</html>

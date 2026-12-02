@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Bài tập K4 - Phân Trang Danh Sách</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 40px; max-width: 600px; margin: auto; }
+    ul { list-style: none; padding: 0; margin: 16px 0; }
+    li { padding: 8px 12px; border-bottom: 1px solid #e2e8f0; }
+    .pagination { display: flex; gap: 8px; flex-wrap: wrap; }
+    button { padding: 8px 14px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; border-radius: 4px; }
+    button.active { background: #0284c7; color: #fff; border-color: #0284c7; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Phân trang danh sách (50 mục)</h1>
+  <ul id="item-list"></ul>
+  <div class="pagination" id="pagination"></div>
+
+  <script>
+    const items = Array.from({ length: 50 }, (_, i) => `Mục thứ ${i + 1}`);
+    const perPage = 10;
+    let currentPage = 1;
+
+    const listEl = document.getElementById("item-list");
+    const paginationEl = document.getElementById("pagination");
+
+    function renderList() {
+      const start = (currentPage - 1) * perPage;
+      const pageItems = items.slice(start, start + perPage);
+      listEl.innerHTML = pageItems.map(item => `<li>${item}</li>`).join("");
+      renderPagination();
+    }
+
+    function renderPagination() {
+      const totalPages = Math.ceil(items.length / perPage);
+      paginationEl.innerHTML = "";
+
+      for (let i = 1; i <= totalPages; i++) {
+        const btn = document.createElement("button");
+        btn.textContent = i;
+        if (i === currentPage) btn.classList.add("active");
+        btn.addEventListener("click", () => {
+          currentPage = i;
+          renderList();
+        });
+        paginationEl.appendChild(btn);
+      }
+    }
+
+    renderList();
+  </script>
+</body>
+</html>
