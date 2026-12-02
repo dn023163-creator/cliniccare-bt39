@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập 37 - Bộ 50 Câu Hỏi Trắc Nghiệm Lập Trình Web</title>
+    <style>
+        :root {
+            --primary: #0284c7;
+            --primary-dark: #0369a1;
+            --secondary: #0d9488;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #cbd5e1;
+            --success: #16a34a;
+            --danger: #dc2626;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 48px; }
+
+        .topbar {
+            background: #fff;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 14px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .topbar-title { font-weight: 800; color: var(--primary-dark); font-size: 1.1rem; }
+        .topbar-links { display: flex; gap: 10px; flex-wrap: wrap; }
+        .topbar-links a {
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 6px;
+            background: #f0f9ff;
+            color: var(--primary-dark);
+            border: 1px solid #bae6fd;
+        }
+        .topbar-links a:hover { background: var(--primary); color: #fff; }
+
+        .container { max-width: 880px; margin: 24px auto 0; padding: 0 16px; }
+
+        .hero-card {
+            background: linear-gradient(135deg, #0369a1, #0d9488);
+            color: #fff;
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        .hero-card h1 { font-size: 1.5rem; margin-bottom: 6px; }
+        .hero-card p { opacity: 0.95; font-size: 0.95rem; }
+
+        .score-bar {
+            background: var(--card);
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 8px;
+            padding: 10px 18px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-secondary { background: #e2e8f0; color: var(--text); }
+        .btn-secondary:hover { background: #cbd5e1; }
+
+        .q-card {
+            background: var(--card);
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 18px 20px;
+            margin-bottom: 14px;
+        }
+        .q-title { font-weight: 700; margin-bottom: 10px; font-size: 1rem; }
+        .options { display: grid; gap: 8px; }
+        .opt-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+        .opt-label:hover { background: #f8fafc; }
+
+        .q-card.correct { border-color: var(--success); background: #f0fdf4; }
+        .q-card.wrong { border-color: var(--danger); background: #fef2f2; }
+
+        .feedback {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .feedback.ok { color: var(--success); }
+        .feedback.no { color: var(--danger); }
+
+        .bottom-actions {
+            margin-top: 24px;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-title">Bài tập 37 - Quiz 50 Câu Hỏi</div>
+        <div class="topbar-links">
+            <a href="index.html">ClinicCare (BT39)</a>
+            <a href="bt38.html">Trang chủ (BT38)</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero-card">
+            <h1>Bài Tập 37: Bộ 50 Câu Hỏi Trắc Nghiệm Lập Trình Web</h1>
+            <p>Sinh viên: <strong>Nguyễn Thành Đạt</strong> — MSSV: <strong>241A010864</strong></p>
+        </section>
+
+        <div class="score-bar">
+            <div>
+                Kết quả: <strong id="score-text">Chưa nộp bài (0 / 50 câu)</strong>
+            </div>
+            <div style="display:flex; gap:8px;">
+                <button type="button" class="btn btn-primary" id="btn-submit-top">Chấm điểm</button>
+                <button type="button" class="btn btn-secondary" id="btn-reset-top">Làm lại</button>
+            </div>
+        </div>
+
+        <form id="quiz-form"></form>
+
+        <div class="bottom-actions">
+            <button type="button" class="btn btn-primary" id="btn-submit-bottom">Nộp bài & Xem điểm</button>
+            <button type="button" class="btn btn-secondary" id="btn-reset-bottom">Xóa lựa chọn</button>
+        </div>
+    </main>
+
+    <script>
+        const questions = [
+            ["Thẻ HTML nào dùng để tạo liên kết?", ["<a>", "<link>", "<href>", "<url>"], 0],
+            ["Thuộc tính nào của thẻ <img> xác định đường dẫn ảnh?", ["href", "src", "alt", "link"], 1],
+            ["Thẻ HTML5 nào đại diện cho phần nội dung chính của trang?", ["<header>", "<footer>", "<main>", "<aside>"], 2],
+            ["Thẻ nào tạo danh sách không có thứ tự (dấu chấm tròn)?", ["<ol>", "<ul>", "<li>", "<dl>"], 1],
+            ["Thuộc tính nào bắt buộc người dùng nhập dữ liệu trong form HTML5?", ["placeholder", "required", "readonly", "disabled"], 1],
+            ["Thẻ nào dùng để nhúng tệp CSS bên ngoài vào HTML?", ["<style>", "<css>", "<link rel='stylesheet'>", "<script>"], 2],
+            ["Phần tử HTML nào có kích thước tiêu đề lớn nhất?", ["<h6>", "<h3>", "<h2>", "<h1>"], 3],
+            ["Thẻ <label> kết nối với <input> thông qua thuộc tính nào?", ["name", "for", "class", "data-id"], 1],
+            ["Kiểu <input type='email'> giúp trình duyệt làm gì?", ["Mã hóa mật khẩu", "Kiểm tra định dạng email cơ bản", "Tự động gửi form", "Chặn sao chép"], 1],
+            ["Khai báo <!DOCTYPE html> ở đầu trang có tác dụng gì?", ["Nạp thư viện jQuery", "Xác định chuẩn tài liệu HTML5", "Bật chế độ ẩn danh", "Tạo khung lưới CSS"], 1],
+
+            ["Thuộc tính CSS nào thay đổi màu chữ?", ["color", "background-color", "font-color", "text-style"], 0],
+            ["Thuộc tính CSS nào tạo khoảng cách bên trong phần tử (giữa viền và nội dung)?", ["margin", "padding", "gap", "border-spacing"], 1],
+            ["Thuộc tính CSS nào tạo khoảng cách bên ngoài giữa các phần tử?", ["padding", "margin", "inset", "outline"], 1],
+            ["Giá trị display nào biến container thành bố cục linh hoạt một chiều?", ["block", "inline", "flex", "table"], 2],
+            ["Giá trị display nào tạo bố cục lưới hai chiều?", ["grid", "inline-block", "contents", "run-in"], 0],
+            ["Đơn vị CSS nào phụ thuộc vào kích thước chữ của phần tử gốc (<html>)?", ["em", "rem", "vh", "px"], 1],
+            ["Quy tắc CSS nào dùng để làm giao diện Responsive theo kích thước màn hình?", ["@keyframes", "@media", "@import", "@font-face"], 1],
+            ["Thuộc tính nào làm phần tử giữ nguyên vị trí khi cuộn tới ngưỡng quy định?", ["position: static", "position: sticky", "position: relative", "float: left"], 1],
+            ["Bộ chọn CSS nào có độ ưu tiên cao nhất trong các lựa chọn sau?", ["Thẻ (div)", "Lớp (.box)", "ID (#header)", "Toàn cục (*)"], 2],
+            ["Thuộc tính z-index chỉ có tác dụng khi phần tử có gì?", ["display: none", "position khác static (hoặc là flex/grid item)", "opacity: 0", "overflow: hidden"], 1],
+
+            ["Từ khóa nào trong JavaScript khai báo biến có phạm vi khối (block scope) và không thể gán lại?", ["var", "let", "const", "function"], 2],
+            ["Phương thức nào chọn phần tử đầu tiên khớp với bộ chọn CSS?", ["getElementsByClassName()", "querySelector()", "querySelectorAll()", "getElementByName()"], 1],
+            ["Sự kiện nào xảy ra khi người dùng nhấn phím xuống?", ["keyup", "keydown", "change", "submit"], 1],
+            ["Phương thức nào ngăn hành vi mặc định của trình duyệt (ví dụ ngăn form tải lại trang)?", ["e.stopPropagation()", "e.preventDefault()", "e.stopImmediatePropagation()", "return false"], 1],
+            ["LocalStorage lưu trữ dữ liệu dưới dạng nào?", ["Object trực tiếp", "Chuỗi (String)", "Mảng nhị phân", "Cookie tự hết hạn"], 1],
+            ["Hàm nào chuyển đổi Object/Array JavaScript thành chuỗi JSON?", ["JSON.parse()", "JSON.stringify()", "Object.keys()", "Array.from()"], 1],
+            ["Hàm nào chuyển chuỗi JSON thành Object/Array JavaScript?", ["JSON.stringify()", "JSON.parse()", "Number()", "String()"], 1],
+            ["Kết quả của typeof [] trong JavaScript là gì?", ["'array'", "'object'", "'list'", "'undefined'"], 1],
+            ["Toán tử so sánh nào kiểm tra cả giá trị lẫn kiểu dữ liệu?", ["==", "!=", "===", "="], 2],
+            ["Phương thức mảng nào tạo mảng mới chứa các phần tử thỏa điều kiện lọc?", ["forEach()", "map()", "filter()", "push()"], 2],
+
+            ["Phương thức mảng nào biến đổi từng phần tử và trả về mảng mới có cùng độ dài?", ["map()", "reduce()", "find()", "some()"], 0],
+            ["Thuộc tính nào dùng để đọc hoặc cập nhật nội dung văn bản an toàn của phần tử?", ["innerHTML", "textContent", "outerText", "value"], 1],
+            ["Sự kiện nào kích hoạt khi người dùng gửi form?", ["click", "input", "submit", "reset"], 2],
+            ["Hàm nào thực thi một đoạn mã lặp lại sau mỗi khoảng thời gian (ms)?", ["setTimeout()", "setInterval()", "requestAnimationFrame()", "clearTimeout()"], 1],
+            ["Cấu trúc nào dùng để bắt lỗi khi chạy mã JavaScript?", ["if...else", "try...catch", "switch...case", "for...of"], 1],
+            ["Trong DOM, element.classList.toggle('active') làm gì?", ["Xóa mọi class", "Thêm 'active' nếu chưa có, xóa nếu đã có", "Kiểm tra có class 'active' không", "Đổi tên class"], 1],
+            ["Giá trị nào sau đây là falsy trong JavaScript?", ["'0'", "'false'", "0", "[]"], 2],
+            ["Phương thức nào thêm một hoặc nhiều phần tử vào cuối mảng?", ["pop()", "shift()", "unshift()", "push()"], 3],
+            ["Phương thức nào xóa phần tử cuối cùng của mảng và trả về phần tử đó?", ["pop()", "shift()", "slice()", "splice()"], 0],
+            ["Sự kiện nào xảy ra khi người dùng cuộn trang?", ["resize", "scroll", "load", "blur"], 1],
+
+            ["Trong CSS, thuộc tính nào làm bo tròn các góc của khung?", ["border-style", "border-radius", "box-shadow", "outline-offset"], 1],
+            ["Thuộc tính CSS nào giúp ảnh co giãn vừa khung mà không bị méo tỷ lệ?", ["object-fit: cover", "background-size: auto", "float: right", "clear: both"], 0],
+            ["Thuộc tính nào làm mờ nền phía sau phần tử (như kính mờ)?", ["filter: blur()", "backdrop-filter: blur()", "opacity: 0.5", "mix-blend-mode"], 1],
+            ["Khi xây dựng SPA đơn giản bằng HTML/CSS/JS, dữ liệu người dùng nhập có thể giữ lại khi tải lại trang nhờ đâu?", ["LocalStorage", "Session biến tạm trong hàm", "CSS :hover", "Thẻ <meta>"], 0],
+            ["Vì sao nên tránh dùng alert() cho thông báo quan trọng trong ứng dụng web?", ["Alert gây lỗi cú pháp JS", "Alert chặn luồng giao diện và khó tùy biến thẩm mỹ", "Alert không chạy trên Chrome", "Alert xóa LocalStorage"], 1],
+            ["Khi triển khai web tĩnh lên GitHub Pages, tên file và đường dẫn thư mục cần lưu ý điều gì?", ["Không phân biệt hoa thường", "Phân biệt chữ hoa và chữ thường (case-sensitive)", "Bắt buộc dùng chữ in hoa", "Không hỗ trợ thư mục con"], 1],
+            ["Lợi ích chính của việc nén ảnh (Squoosh, TinyPNG) trước khi đưa vào thư mục images/ là gì?", ["Tăng độ phân giải gốc", "Giảm dung lượng tệp giúp trang tải nhanh hơn", "Tự động viết mã CSS", "Chuyển file HTML thành PDF"], 1],
+            ["Trong biểu thức chính quy (Regex) kiểm tra số điện thoại di động VN 10 số bắt đầu bằng 03/05/07/08/09, mẫu nào đúng?", ["^[0-9]{10}$", "^(0[3\vert{}5\vert{}7\vert{}8\vert{}9])[0-9]{8}$", "^\\+84[0-9]{9}$", "^0[1-9]{8}$"], 1],
+            ["Khi sắp xếp danh sách lịch hẹn theo ngày khám dạng YYYY-MM-DD, cách so sánh chuỗi nào chuẩn?", ["a.examDate.length - b.examDate.length", "a.examDate.localeCompare(b.examDate)", "a.examDate + b.examDate", "a.examDate === b.examDate"], 1],
+            ["Bước nào cần thực hiện sau khi đẩy mã nguồn lên GitHub để có đường dẫn truy cập công khai?", ["X
